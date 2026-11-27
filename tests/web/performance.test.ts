@@ -11,8 +11,9 @@ const budget = (ms: number) => (process.env.CI ? ms * 3 : ms);
 test.describe('Performance', () => {
   test('page loads within 5 seconds', async ({ page }) => {
     const startTime = Date.now();
-    await page.goto('https://saucedemo.com');
-    await page.waitForLoadState('networkidle');
+    // Measure the load event, not networkidle: SauceDemo's third-party telemetry
+    // beacon can hold networkidle open for many seconds on CI networks.
+    await page.goto('https://saucedemo.com', { waitUntil: 'load' });
     const loadTime = Date.now() - startTime;
 
     expect(loadTime).toBeLessThan(budget(5000));
