@@ -2,7 +2,7 @@
 
 <h1>AutoVD-Typescript-Playwright</h1>
 
-<p><strong>Full-stack test automation for web, API, and mobile</strong><br>
+<p><strong>UI + API + mobile test automation framework for TypeScript</strong><br>
 Playwright · TypeScript · Maestro · Allure · Accessibility &amp; visual checks</p>
 
 <p>
@@ -10,6 +10,7 @@ Playwright · TypeScript · Maestro · Allure · Accessibility &amp; visual chec
   <a href="https://github.com/KMD-Vignesh/AutoVD-Typescript-Playwright"><img src="https://img.shields.io/badge/Playwright-1.61-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright 1.61"></a>
   <a href="https://github.com/KMD-Vignesh/AutoVD-Typescript-Playwright"><img src="https://img.shields.io/badge/Allure-Report-FF6A00?style=for-the-badge" alt="Allure"></a>
   <a href="https://github.com/KMD-Vignesh/AutoVD-Typescript-Playwright/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge" alt="MIT License"></a>
+  <a href="https://github.com/KMD-Vignesh/AutoVD-Typescript-Playwright/actions/workflows/ci.yml"><img src="https://github.com/KMD-Vignesh/AutoVD-Typescript-Playwright/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 </div>
@@ -42,15 +43,15 @@ A TypeScript test framework that covers the whole stack: Playwright for web and 
 
 Seven implementations of the same layered idea. Pick the stack your team already uses; the concepts and reports stay familiar.
 
-| Framework                       | Stack                         | Covers    | Repository                                                                                  |
-| :------------------------------ | :---------------------------- | :-------- | :------------------------------------------------------------------------------------------ |
-| **Java + Selenium**             | Java 17 · Selenium 4 · TestNG | UI + REST | [AutoVD-Java-Selenium](https://github.com/KMD-Vignesh/AutoVD-Java-Selenium)                 |
-| **Java + Playwright**           | Java 17 · Playwright · TestNG | UI + REST | [AutoVD-Java-Playwright](https://github.com/KMD-Vignesh/AutoVD-Java-Playwright)             |
-| **C# + Playwright**             | C# · Playwright · NUnit       | UI        | [AutoVD-CS-Playwright](https://github.com/KMD-Vignesh/AutoVD-CS-Playwright)                 |
-| **Python + Selenium**           | Python · Selenium · pytest    | UI + REST | [AutoVD-Python-Selenium](https://github.com/KMD-Vignesh/AutoVD-Python-Selenium)             |
-| **Python + Playwright**         | Python · Playwright · pytest  | UI        | [AutoVD-Python-Playwright](https://github.com/KMD-Vignesh/AutoVD-Python-Playwright)         |
-| **TypeScript + Playwright** — this repo | TypeScript · Playwright | UI + REST | [AutoVD-Typescript-Playwright](https://github.com/KMD-Vignesh/AutoVD-Typescript-Playwright) |
-| **TypeScript + Cypress**        | TypeScript · Cypress          | UI (E2E)  | [AutoVD-Typescript-Cypress](https://github.com/KMD-Vignesh/AutoVD-Typescript-Cypress)       |
+| Framework                   | Stack                         | Covers    | Repository                                                                                  |
+| :-------------------------- | :---------------------------- | :-------- | :------------------------------------------------------------------------------------------ |
+| **Java + Selenium**         | Java 17 · Selenium 4 · TestNG | UI + REST | [AutoVD-Java-Selenium](https://github.com/KMD-Vignesh/AutoVD-Java-Selenium)                 |
+| **Java + Playwright**       | Java 17 · Playwright · TestNG | UI + REST | [AutoVD-Java-Playwright](https://github.com/KMD-Vignesh/AutoVD-Java-Playwright)             |
+| **C# + Playwright**         | C# · Playwright · NUnit       | UI        | [AutoVD-CS-Playwright](https://github.com/KMD-Vignesh/AutoVD-CS-Playwright)                 |
+| **Python + Selenium**       | Python · Selenium · pytest    | UI        | [AutoVD-Python-Selenium](https://github.com/KMD-Vignesh/AutoVD-Python-Selenium)             |
+| **Python + Playwright**     | Python · Playwright · pytest  | UI        | [AutoVD-Python-Playwright](https://github.com/KMD-Vignesh/AutoVD-Python-Playwright)         |
+| **TypeScript + Playwright** — this repo | TypeScript · Playwright       | UI + REST | [AutoVD-Typescript-Playwright](https://github.com/KMD-Vignesh/AutoVD-Typescript-Playwright) |
+| **TypeScript + Cypress**    | TypeScript · Cypress          | UI (E2E)  | [AutoVD-Typescript-Cypress](https://github.com/KMD-Vignesh/AutoVD-Typescript-Cypress)       |
 
 ## Quick Start
 
@@ -220,6 +221,14 @@ AutoVD-Typescript-Playwright/
 
 `npm run report:all` rebuilds Allure and merges reports; `npm run report:allure` rebuilds Allure only.
 
+## Continuous Integration
+
+[![CI](https://github.com/KMD-Vignesh/AutoVD-Typescript-Playwright/actions/workflows/ci.yml/badge.svg)](https://github.com/KMD-Vignesh/AutoVD-Typescript-Playwright/actions/workflows/ci.yml)
+
+Every push and pull request runs `npx playwright test tests/web --grep-invert "Visual Regression"` on Ubuntu; the nightly run at 02:00 UTC repeats it across all three desktop browsers. Each run uploads the Allure and Playwright HTML reports plus traces and videos as an artifact kept for 14 days, plus a pass/fail summary on the run page.
+
+Check status from the badge above, the **Actions** tab, or `gh run list -R KMD-Vignesh/AutoVD-Typescript-Playwright`.
+
 ## Commands
 
 | Command | Runs |
@@ -235,6 +244,10 @@ AutoVD-Typescript-Playwright/
 | `npm run test:rbac` | RBAC specs |
 | `npm run report:merge` | Merge Playwright reports |
 
+## Documentation
+
+- [Maestro implementation guide](docs/MAESTRO_IMPLEMENTATION.md) — mobile setup, flows, and CI.
+
 ## Troubleshooting
 
 | Symptom | Fix |
@@ -245,11 +258,7 @@ AutoVD-Typescript-Playwright/
 | Only one browser runs | Set `BROWSER_MODE=all`. |
 | Maestro cannot find a device | Start an emulator/simulator and check `maestro devices`. |
 | Visual snapshots fail on another OS | Snapshot names include the platform; regenerate on the target OS. |
-| CI cannot see `.env` | CI injects the same keys as secrets/env variables — see `full-test-suite.yml`. |
-
-## Documentation
-
-- [Maestro implementation guide](docs/MAESTRO_IMPLEMENTATION.md) — mobile setup, flows, and CI.
+| CI cannot see `.env` | CI injects the same keys as secrets/env variables — see `ci.yml`. |
 
 ## License
 
