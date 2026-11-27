@@ -19,7 +19,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
     video: 'retain-on-failure',
     screenshot: 'only-on-failure',
-    headless: !process.env.CI,
+    headless: !!process.env.CI,
     screenshotDir: 'report/screenshots',
   },
 
