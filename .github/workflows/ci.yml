@@ -16,8 +16,6 @@ on:
         description: "Regenerate Linux visual baselines instead of running the suite"
         type: boolean
         default: false
-  schedule:
-    - cron: "0 2 * * *"
 
 permissions:
   contents: read
